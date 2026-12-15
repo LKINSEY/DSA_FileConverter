@@ -11,9 +11,9 @@ api_key = 'EEhjZaWos2HoGIwPHiWpBo4qJTPIJcZWZJmHNmIs' #dev server
 # collectionFolder = '672d0f569df45645cd1f2cc9'# for qptiff
 collectionFolder = '6aa9a324acf0079a54bda1f3' #for the tma stuff "test again"
 # filename = '1shNT_001_Scan1.er.qptiff'
-filename = 'Cress_P2_9c_MCC2004_ME-BreastCa_1_[1-C].tif'
-# localPath = Path(r'C:\Users\4485193\Desktop\data\QPathData\AkoyaScans\Aditi_8.14.26\preAddImages\1shNT_001_Scan1.er.qptiff')
-localPath = Path(r"C:\Users\4485193\Desktop\data\QPathData\AkoyaScans\Aditi_8.14.26\preAddImages\Cress_P2_9c_MCC2004_ME-BreastCa_1_[1-C].tif - resolution #1.tif")
+filename = '<SOMETHING>.tif'
+# localPath = Path(r'')
+localPath = Path(r"")
 
 #%% GIRDER CLIENT CALLS
 ## GIRDER CLIENT CALLS
@@ -30,7 +30,7 @@ fileType = localPath.suffix
 if fileType not in ['.ome.tif', '.ome.tiff']:
 
     #Specify the path to bfconvert.bat and java.exe
-    bfConvert = Path(r'C:\Users\4485193\Desktop\DSAScripts\bftools\bfconvert.bat')
+    bfConvert = Path(r'paht\to\bfconvert.bat')
     java = r"C://Program Files (x86)//Common Files//Oracle//Java//java8path//java.exe"
     env = os.environ.copy()
     env['PATH'] = java + env['PATH'] #include java in the environment
@@ -74,9 +74,9 @@ if fileType not in ['.ome.tif', '.ome.tiff']:
 ## SEND TO DSA
 
 metaData = {'name': str(omeTiffPath),
-              'PI': 'Aditi Shridhar',
-              'Project': 'NSG KP Y3',
-              'Sample': '1shNT_001_Scan1',
+              'PI': 'name',
+              'Project': 'project',
+              'Sample': 'sample',
               'ScanType': 'IF',}
 
 result = gc.uploadFileToFolder(
